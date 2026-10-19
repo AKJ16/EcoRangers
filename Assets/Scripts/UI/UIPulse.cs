@@ -73,4 +73,10 @@ public class UIPulse : MonoBehaviour
             sprite2D.color = originalColor;
         }
     }
+
+    public void SetPulseParameters(float newScaleAmount, float newPulseSpeed)
+    {
+        scaleAmount = newScaleAmount;
+        pulseSpeed = newPulseSpeed;
+    }
 }

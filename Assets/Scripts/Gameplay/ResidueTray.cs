@@ -16,6 +16,9 @@ public class ResidueTray : MonoBehaviour
     [SerializeField] private AudioClip dragSound;
     [SerializeField] private AudioClip releaseSound;
 
+    [SerializeField] private bool pickUpEffect = true;
+    private SpriteRenderer spriteRenderer;
+
     private Vector3 initialPos;
     private float camZDepth;
     private bool isDragging;
@@ -30,6 +33,7 @@ public class ResidueTray : MonoBehaviour
         cam = Camera.main;
         initialPos = transform.position;
         camZDepth = cam.WorldToScreenPoint(transform.position).z;
+        spriteRenderer = GetComponent<SpriteRenderer>() ?? GetComponentInChildren<SpriteRenderer>();
     }
 
     private void Update()
@@ -79,6 +83,11 @@ public class ResidueTray : MonoBehaviour
             initialPos = transform.position;
             transform.position = new Vector3(transform.position.x, transform.position.y, -1);
             offset = transform.position - GetMouseWorldPosition(pointerPos);
+
+            if (pickUpEffect && spriteRenderer != null)
+            {
+                SimpleVFX.PickUp(spriteRenderer);
+            }
 
             if (AudioManager.Instance != null && dragSound != null)
             {

@@ -9,14 +9,25 @@ public class GameOverManager : MonoBehaviour
 
     [SerializeField] private UIMenuTransition transition;
     [SerializeField] private TextMeshProUGUI finalScoreText;
+    [SerializeField] private TextMeshProUGUI highscoreText;
     private bool isGameOver = false;
 
-    [SerializeField] private TextMeshProUGUI highscoreText;
     [SerializeField] private GameObject trophyIcon;
     [SerializeField] private TextMeshProUGUI newHighscoreText;
     [SerializeField] private UIRainbow highscoreRainbow;
     [SerializeField] private UIRainbow newHighscoreRainbow;
     [SerializeField] private AudioClip highscoreSound;
+
+    [Header("Score Pulse Settings")]
+    [Tooltip("UIPulse on Final Score (auto-detected if left empty).")]
+    [SerializeField] private UIPulse finalScorePulse;
+    [Tooltip("UIPulse on High Score (auto-detected if left empty).")]
+    [SerializeField] private UIPulse highscorePulse;
+
+    [SerializeField] private float normalPulseScale = 0.05f;
+    [SerializeField] private float normalPulseSpeed = 5f;
+    [SerializeField] private float highscorePulseScale = 0.14f;
+    [SerializeField] private float highscorePulseSpeed = 8f;
 
     // Methods
 
@@ -38,6 +49,13 @@ public class GameOverManager : MonoBehaviour
         {
             highscoreText.text = highscore.ToString();
         }
+
+        // --- APPLY PULSE TO BOTH FINAL SCORE AND HIGHSCORE ---
+        float targetScale = isNewHighscore ? highscorePulseScale : normalPulseScale;
+        float targetSpeed = isNewHighscore ? highscorePulseSpeed : normalPulseSpeed;
+
+        SetupPulse(ref finalScorePulse, finalScoreText, targetScale, targetSpeed);
+        SetupPulse(ref highscorePulse, highscoreText, targetScale, targetSpeed);
 
         if (isNewHighscore)
         {
@@ -67,7 +85,21 @@ public class GameOverManager : MonoBehaviour
         AudioManager.Instance.MuffleAudio(2.0f);
         transition.Show();
         StartCoroutine(SlowTime(highscoreSound, isNewHighscore));
+    }
 
+    private void SetupPulse(ref UIPulse pulse, TextMeshProUGUI text, float scale, float speed)
+    {
+        // Auto-find or add UIPulse if not assigned in Inspector
+        if (pulse == null && text != null)
+        {
+            pulse = text.GetComponent<UIPulse>() ?? text.gameObject.AddComponent<UIPulse>();
+        }
+
+        if (pulse != null)
+        {
+            pulse.enabled = true;
+            pulse.SetPulseParameters(scale, speed);
+        }
     }
 
     private IEnumerator SlowTime(AudioClip highscoreSound, bool isNewHighscore)
