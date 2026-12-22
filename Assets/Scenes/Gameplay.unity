@@ -1606,6 +1606,12 @@ MonoBehaviour:
   highscoreRainbow: {fileID: 1193076945}
   newHighscoreRainbow: {fileID: 2027993775}
   highscoreSound: {fileID: 8300000, guid: 3de713bfdf1f10b479951b0ed1db00b2, type: 3}
+  finalScorePulse: {fileID: 2027993776}
+  highscorePulse: {fileID: 1193076944}
+  normalPulseScale: 0.03
+  normalPulseSpeed: 5
+  highscorePulseScale: 0.05
+  highscorePulseSpeed: 7
 --- !u!1 &140292809
 GameObject:
   m_ObjectHideFlags: 0
@@ -1660,6 +1666,7 @@ MonoBehaviour:
   processTag: B3
   mainTray: {fileID: 700692233}
   processSound: {fileID: 8300000, guid: 154d4066e0ce6e347a809adf8a9bbd89, type: 3}
+  upcTag: UpcBottle
   pulseScale: 1.2
   pulseSpeed: 10
 --- !u!61 &140292812
@@ -5651,6 +5658,7 @@ GameObject:
   - component: {fileID: 548241002}
   - component: {fileID: 548241004}
   - component: {fileID: 548241003}
+  - component: {fileID: 548241005}
   m_Layer: 5
   m_Name: Your Score
   m_TagString: Untagged
@@ -5776,6 +5784,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 548241001}
   m_CullTransparentMesh: 1
+--- !u!114 &548241005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 548241001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0560ecac0ca0e240af6d18d15713371, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPulse
+  pulseSpeed: 4
+  scaleAmount: 0.015
+  pulseAlpha: 0
+  minAlpha: 0.5
 --- !u!1 &555289436
 GameObject:
   m_ObjectHideFlags: 0
@@ -6883,6 +6907,7 @@ GameObject:
   - component: {fileID: 630608849}
   - component: {fileID: 630608851}
   - component: {fileID: 630608850}
+  - component: {fileID: 630608852}
   m_Layer: 5
   m_Name: Game Over Text
   m_TagString: Untagged
@@ -7008,6 +7033,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 630608848}
   m_CullTransparentMesh: 1
+--- !u!114 &630608852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630608848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0560ecac0ca0e240af6d18d15713371, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPulse
+  pulseSpeed: 4
+  scaleAmount: 0.015
+  pulseAlpha: 0
+  minAlpha: 0.5
 --- !u!1 &654254169
 GameObject:
   m_ObjectHideFlags: 0
@@ -8028,6 +8069,13 @@ MonoBehaviour:
   pulseScale: 1.1
   pulseSpeed: 10
   traySound: {fileID: 8300000, guid: 33b0769db5996744bac96f240e94e6ab, type: 3}
+  enableVFX: 1
+  vfxScale: 1
+  vfxSortingBoost: 20
+  compositeTag: Composite
+  complexTags:
+  - B3
+  - Residue
 --- !u!1 &701867803
 GameObject:
   m_ObjectHideFlags: 0
@@ -8223,7 +8271,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 704065111}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b105203b02281d4f8bfd76182739047, type: 3}
+  m_Script: {fileID: 11500000, guid: ff9f9f78400519fa09592bb28771d4eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialManager
   transition: {fileID: 1285304270}
@@ -8234,10 +8282,13 @@ MonoBehaviour:
   - {fileID: 465003289}
   - {fileID: 160046586}
   - {fileID: 1777562020}
-  buttonText: {fileID: 509320723}
-  extraText: {fileID: 1897810185}
+  buttonText: {fileID: 0}
+  extraText: {fileID: 0}
   startText: Start!!
   continueText: Got It!!
+  revealDelay: 0.55
+  closeUnlockDelay: 1.1
+  alertDelay: 0.9
 --- !u!1 &708951070
 GameObject:
   m_ObjectHideFlags: 0
@@ -8409,6 +8460,7 @@ MonoBehaviour:
   pulse: {fileID: 708951076}
   colorSpeed: 2
   initiallyActive: 0
+  managePulse: 1
 --- !u!114 &708951076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13125,6 +13177,7 @@ MonoBehaviour:
   pulse: {fileID: 1193076944}
   colorSpeed: 2
   initiallyActive: 0
+  managePulse: 0
 --- !u!1 &1195616221
 GameObject:
   m_ObjectHideFlags: 0
@@ -15336,6 +15389,7 @@ MonoBehaviour:
   snapDistance: 0.75
   dragSound: {fileID: 8300000, guid: 4032c60db9075f84eb88a9781c87bd4d, type: 3}
   releaseSound: {fileID: 8300000, guid: d97f31f83d0c37b45b85a922f513179b, type: 3}
+  pickUpEffect: 1
 --- !u!212 &1451987912
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -20349,6 +20403,7 @@ MonoBehaviour:
   processTag: Bottle
   mainTray: {fileID: 700692233}
   processSound: {fileID: 8300000, guid: 099b98281e2857d4ea473c30e3bf1ed2, type: 3}
+  upcTag: UpcBottle
   pulseScale: 1.2
   pulseSpeed: 10
 --- !u!58 &1937526428
@@ -21530,6 +21585,7 @@ MonoBehaviour:
   pulse: {fileID: 2027993776}
   colorSpeed: 2
   initiallyActive: 0
+  managePulse: 0
 --- !u!114 &2027993776
 MonoBehaviour:
   m_ObjectHideFlags: 0

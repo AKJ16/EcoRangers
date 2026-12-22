@@ -9,6 +9,8 @@ public class UIRainbow : MonoBehaviour
     [SerializeField] private float colorSpeed = 2f;
     [SerializeField] private bool initiallyActive = false;
 
+    [SerializeField] private bool managePulse = false;
+
     private TextMeshProUGUI text;
     private Color originalColor;
     private bool isActive = false;
@@ -35,14 +37,14 @@ public class UIRainbow : MonoBehaviour
     {
         if (!isActive)
         {
-            if (pulse != null && pulse.enabled)
+            if (managePulse && pulse != null && pulse.enabled)
             {
                 pulse.enabled = false;
             }
             return;
         }
 
-        if (pulse != null && !pulse.enabled)
+        if (managePulse && pulse != null && !pulse.enabled)
         {
             pulse.enabled = true;
         }
